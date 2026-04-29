@@ -1,0 +1,94 @@
+### Fuel Route API - HTTP Request Collection
+### For use with VS Code REST Client extension
+
+### Swagger UI (Interactive API Docs like FastAPI)
+GET http://localhost:8000/api/schema/
+
+###
+
+### OpenAPI Schema JSON (drf-spectacular)
+GET http://localhost:8000/api/openapi.json?format=json
+Accept: application/json
+
+###
+
+### OpenAPI Schema YAML (downloads as file)
+GET http://localhost:8000/api/openapi.json
+
+###
+
+### ReDoc (Alternative interactive docs)
+GET http://localhost:8000/api/redoc/
+
+###
+
+### Health Check
+GET http://localhost:8000/api/health/
+Accept: application/json
+
+###
+
+### Plan Route - Chicago to Los Angeles (Long Route)
+POST http://localhost:8000/api/route/
+Content-Type: application/json
+
+{
+    "start": "Chicago, IL",
+    "end": "Los Angeles, CA"
+}
+
+###
+
+### Plan Route - New York to Philadelphia (Short Route, No Stops)
+POST http://localhost:8000/api/route/
+Content-Type: application/json
+
+{
+    "start": "New York, NY",
+    "end": "Philadelphia, PA"
+}
+
+###
+
+### Plan Route - Dallas to Houston
+POST http://localhost:8000/api/route/
+Content-Type: application/json
+
+{
+    "start": "Dallas, TX",
+    "end": "Houston, TX"
+}
+
+###
+
+### Validation Error - Same Start and End
+POST http://localhost:8000/api/route/
+Content-Type: application/json
+
+{
+    "start": "Chicago, IL",
+    "end": "Chicago, IL"
+}
+
+###
+
+### Validation Error - Missing End Location
+POST http://localhost:8000/api/route/
+Content-Type: application/json
+
+{
+    "start": "Chicago, IL"
+}
+
+###
+
+### Location Error - Outside USA
+POST http://localhost:8000/api/route/
+Content-Type: application/json
+
+{
+    "start": "London, UK",
+    "end": "Paris, France"
+}
+
+###
